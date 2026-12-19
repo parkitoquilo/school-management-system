@@ -46,10 +46,23 @@ def init_db():
     conn.close()
 
 USERS = {
-    "headteacher": {"password": "123", "role": "Headteacher", "name": "Headteacher"},
-    "bursar": {"password": "123", "role": "Bursar", "name": "School Bursar"},
-    "teacher": {"password": "123", "role": "Teacher", "name": "Class Teacher"}
+    "headteacher": {
+        "password": st.secrets["passwords"]["headteacher"],
+        "role": "Headteacher",
+        "name": "Headteacher"
+    },
+    "bursar": {
+        "password": st.secrets["passwords"]["bursar"],
+        "role": "Bursar",
+        "name": "School Bursar"
+    },
+    "teacher": {
+        "password": st.secrets["passwords"]["teacher"],
+        "role": "Teacher",
+        "name": "Class Teacher"
+    }
 }
+
 
 if "logged_in" not in st.session_state:
     st.session_state.logged_in = False
@@ -61,7 +74,7 @@ def login_screen():
     st.subheader("Staff Login")
     with st.form("login_form"):
         username = st.text_input("Username (headteacher, bursar, or teacher)").strip().lower()
-        password = st.text_input("Password (use: 123)", type="password")
+        password = st.text_input("Password", type="password")
         if st.form_submit_button("Login"):
             if username in USERS and USERS[username]["password"] == password:
                 st.session_state.logged_in = True
